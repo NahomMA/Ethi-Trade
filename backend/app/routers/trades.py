@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
 from typing import List
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.models.user import User
@@ -99,7 +99,7 @@ async def create_trade(
         )
         last_buy = last_buy_result.scalar_one_or_none()
 
-        if last_buy and (datetime.utcnow() - last_buy.created_at) < timedelta(minutes=1):
+        if last_buy and (datetime.now(timezone.utc) - last_buy.created_at) < timedelta(minutes=1):
             # Apply panic sell penalty
             penalty = 2000.0
             current_user.balance -= penalty
@@ -135,7 +135,7 @@ async def create_trade(
     db.add(trade)
 
     # Update user's last trade date for streak tracking
-    current_user.last_trade_date = datetime.utcnow()
+    current_user.last_trade_date = datetime.now(timezone.utc)
 
     await db.commit()
     await db.refresh(trade)

@@ -39,7 +39,15 @@
       "Bash(git add DEPLOYMENT_SUCCESS.md)",
       "Bash(git commit -m \"docs: add deployment success verification report\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
       "Bash(docker-compose restart backend)",
-      "Bash(git commit -m \"fix: resolve PostgreSQL enum case sensitivity issue\n\n- Changed TradeType enum members from uppercase \\(BUY, SELL\\) to lowercase \\(buy, sell\\)\n- PostgreSQL enum ''tradetype'' expects lowercase values\n- Updated all references in trades.py router\n\nTested:\n- Buy orders now execute successfully\n- Portfolio updates correctly\n- Trade history records properly\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
+      "Bash(git commit -m \"fix: resolve PostgreSQL enum case sensitivity issue\n\n- Changed TradeType enum members from uppercase \\(BUY, SELL\\) to lowercase \\(buy, sell\\)\n- PostgreSQL enum ''tradetype'' expects lowercase values\n- Updated all references in trades.py router\n\nTested:\n- Buy orders now execute successfully\n- Portfolio updates correctly\n- Trade history records properly\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(docker-compose logs backend --tail=20)",
+      "WebSearch",
+      "WebFetch(domain:esx.et)",
+      "WebFetch(domain:www.ethiopiancapitalmarket.com)",
+      "Bash(docker-compose logs backend --tail=30)",
+      "Bash(docker-compose logs backend --tail=50)",
+      "Bash(chmod +x test_all_features.sh)",
+      "Bash(git commit -m \"fix: resolve timezone-aware datetime comparison in sell orders\n\n- Fixed TypeError when comparing timezone-naive and timezone-aware datetimes\n- Changed datetime.utcnow\\(\\) to datetime.now\\(timezone.utc\\)\n- Sell orders now work correctly\n- Add comprehensive test script for all features\n\nTested:\n- Buy orders: ✓\n- Sell orders: ✓\n- Panic sell penalty detection: ✓\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
     ]
   }
 }
