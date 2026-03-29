@@ -5,8 +5,8 @@ import enum
 
 
 class TradeType(str, enum.Enum):
-    BUY = "buy"
-    SELL = "sell"
+    buy = "buy"
+    sell = "sell"
 
 
 class Trade(Base):

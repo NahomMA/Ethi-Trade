@@ -34,7 +34,7 @@ async def create_trade(
     current_price = company.current_price
     total_amount = current_price * trade_data.quantity
 
-    if trade_data.trade_type == TradeType.BUY:
+    if trade_data.trade_type == TradeType.buy:
         # Check if user has enough balance
         if current_user.balance < total_amount:
             raise HTTPException(
@@ -92,7 +92,7 @@ async def create_trade(
             .where(
                 Trade.user_id == current_user.id,
                 Trade.company_id == company.id,
-                Trade.trade_type == TradeType.BUY
+                Trade.trade_type == TradeType.buy
             )
             .order_by(desc(Trade.created_at))
             .limit(1)
