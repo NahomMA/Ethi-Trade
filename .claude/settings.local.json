@@ -21,7 +21,15 @@
       "Bash(docker-compose logs backend)",
       "Bash(docker-compose ps)",
       "Bash(curl -s http://localhost:8000/api/v1/health)",
-      "Bash(git commit -m \"fix: resolve backend dependencies and docker-compose issues\n\n- Add email-validator package for Pydantic EmailStr validation\n- Fix PostgreSQL healthcheck to include database name\n- Remove obsolete docker-compose version field\n- Ensure all services start correctly\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
+      "Bash(git commit -m \"fix: resolve backend dependencies and docker-compose issues\n\n- Add email-validator package for Pydantic EmailStr validation\n- Fix PostgreSQL healthcheck to include database name\n- Remove obsolete docker-compose version field\n- Ensure all services start correctly\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(curl -s http://localhost:8000/api/v1/companies/)",
+      "Bash(python3 -m json.tool)",
+      "Bash(git add STATUS.md)",
+      "Bash(git commit -m \"docs: add operational status report\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/register -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"test123\"\",\"\"full_name\"\":\"\"Test User\"\"}')",
+      "Bash(curl -X POST http://localhost:8000/api/v1/auth/register -H 'Content-Type: application/json' -d '{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"test123\"\",\"\"full_name\"\":\"\"Test User\"\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/auth/login -H 'Content-Type: application/json' -d '{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"test123\"\"}')",
+      "Bash(git commit -m \"fix: resolve bcrypt compatibility issue with passlib\n\n- Pin bcrypt to version 4.1.2 for compatibility with passlib 1.7.4\n- bcrypt 5.0.0 removed __about__ attribute causing import errors\n- Registration and login now working correctly\n\nTested:\n- User registration creates account with JWT token\n- User starts with 100,000 Birr balance\n- Password hashing and verification functional\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
     ]
   }
 }
