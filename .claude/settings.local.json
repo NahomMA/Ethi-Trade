@@ -11,7 +11,17 @@
       "Bash(git commit -m \"feat: add API client and WebSocket utilities\n\n- Implement axios-based API client with JWT token management\n- Add WebSocket client for real-time price updates\n- Include utility functions for formatting currency, numbers, and percentages\n- Fix .gitignore to allow frontend/lib directory\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
       "Bash(chmod +x setup.sh)",
       "Bash(git commit -m \"feat: add setup automation and documentation\n\n- Create automated setup.sh script for one-command deployment\n- Add comprehensive SETUP_GUIDE.md with troubleshooting\n- Fix currency formatting utility function\n- Include manual setup instructions and local development guide\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
-      "Bash(git commit -m \"docs: add comprehensive features documentation\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
+      "Bash(git commit -m \"docs: add comprehensive features documentation\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(docker-compose down)",
+      "Bash(docker-compose build backend)",
+      "Bash(docker-compose up -d)",
+      "Bash(docker-compose exec -T backend alembic upgrade head)",
+      "Bash(docker-compose exec -T backend alembic current)",
+      "Bash(docker-compose exec -T backend python -m app.seed)",
+      "Bash(docker-compose logs backend)",
+      "Bash(docker-compose ps)",
+      "Bash(curl -s http://localhost:8000/api/v1/health)",
+      "Bash(git commit -m \"fix: resolve backend dependencies and docker-compose issues\n\n- Add email-validator package for Pydantic EmailStr validation\n- Fix PostgreSQL healthcheck to include database name\n- Remove obsolete docker-compose version field\n- Ensure all services start correctly\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
     ]
   }
 }
