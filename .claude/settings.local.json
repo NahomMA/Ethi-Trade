@@ -10,7 +10,8 @@
       "Bash(git add .)",
       "Bash(git commit -m \"feat: add API client and WebSocket utilities\n\n- Implement axios-based API client with JWT token management\n- Add WebSocket client for real-time price updates\n- Include utility functions for formatting currency, numbers, and percentages\n- Fix .gitignore to allow frontend/lib directory\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
       "Bash(chmod +x setup.sh)",
-      "Bash(git commit -m \"feat: add setup automation and documentation\n\n- Create automated setup.sh script for one-command deployment\n- Add comprehensive SETUP_GUIDE.md with troubleshooting\n- Fix currency formatting utility function\n- Include manual setup instructions and local development guide\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
+      "Bash(git commit -m \"feat: add setup automation and documentation\n\n- Create automated setup.sh script for one-command deployment\n- Add comprehensive SETUP_GUIDE.md with troubleshooting\n- Fix currency formatting utility function\n- Include manual setup instructions and local development guide\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(git commit -m \"docs: add comprehensive features documentation\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
     ]
   }
 }
