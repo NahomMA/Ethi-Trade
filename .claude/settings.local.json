@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init)",
+      "Bash(git add -A)",
+      "Bash(git commit -m \"feat: add FastAPI backend with PostgreSQL models and API routes\n\n- Set up FastAPI project structure with modular routers\n- Implement async SQLAlchemy models for users, companies, trades, portfolio, price history, and rewards\n- Add Pydantic schemas for request/response validation\n- Configure Alembic for database migrations\n- Implement JWT-based authentication \\(register/login\\)\n- Add trading engine with buy/sell orders and portfolio tracking\n- Implement panic sell penalty \\(-2,000 Birr for <1min holds\\)\n- Add price simulator with random walk and mean reversion\n- Create WebSocket endpoint for real-time price updates\n- Add leaderboard and portfolio summary endpoints\n- Include seed script for 15 Ethiopian companies with historical data\n- Set up Docker configuration for backend service\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")"
+    ]
+  }
+}
