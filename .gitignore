@@ -113,3 +113,4 @@ postgres_data/
 .env.local
 .env.production
 *.log
+.claude/settings.local.json
