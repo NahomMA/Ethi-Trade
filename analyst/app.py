@@ -11,30 +11,32 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from analyst import MAX_NEW_TOKENS, MODEL, MODES, Snapshot, clean, prompts, read
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL, padding_side="left")
+tokenizer = AutoTokenizer.from_pretrained(MODEL)
 on_gpu = torch.cuda.is_available()
 model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16 if on_gpu else torch.float32)
 if on_gpu:
     model.to("cuda")
 
 
-@spaces.GPU(duration=15)
+@spaces.GPU(duration=20)
 def generate(chats: list[list[dict[str, str]]]) -> list[str]:
-    texts = [
-        tokenizer.apply_chat_template(chat, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-        for chat in chats
-    ]
-    batch = tokenizer(texts, return_tensors="pt", padding=True).to(model.device)
+    """Answers each chat on its own: in a shared batch, one prompt's length can shift another's answer."""
+    return [answer(chat) for chat in chats]
+
+
+def answer(chat: list[dict[str, str]]) -> str:
+    text = tokenizer.apply_chat_template(chat, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    prompt = tokenizer(text, return_tensors="pt").to(model.device)
     with torch.inference_mode():
         out = model.generate(
-            **batch,
+            **prompt,
             max_new_tokens=MAX_NEW_TOKENS,
             do_sample=False,
             temperature=None,
             top_p=None,
             top_k=None,
         )
-    return tokenizer.batch_decode(out[:, batch["input_ids"].shape[1] :], skip_special_tokens=True)
+    return tokenizer.decode(out[0, prompt["input_ids"].shape[1] :], skip_special_tokens=True)
 
 
 def analyse(market: str, messages: str) -> dict[str, dict[str, str]]:

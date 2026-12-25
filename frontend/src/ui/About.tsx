@@ -1,3 +1,4 @@
+import { External } from './External';
 import { useText } from './text';
 
 /** What is fact, what is modelled, and where each came from. */
@@ -12,15 +13,15 @@ export function About() {
           <ul>
             <li>
               The eight companies and their listing dates, from the{' '}
-              <a href="https://esx.et/equity-market/listed-companies/">ESX register</a>.
+              <External href="https://esx.et/equity-market/listed-companies/">ESX register</External>.
             </li>
             <li>
               The trading day: pre-open 9:00 to 9:30, trading until 15:00, matched by price then time, from{' '}
-              <a href="https://esx.et/equity-market/trading-operations/">ESX trading operations</a>.
+              <External href="https://esx.et/equity-market/trading-operations/">ESX trading operations</External>.
             </li>
             <li>
               The price each company starts from, as shown on{' '}
-              <a href="https://banksethiopia.com/listings/">Banks Ethiopia</a> in December 2026.
+              <External href="https://banksethiopia.com/listings/">Banks Ethiopia</External> in December 2026.
             </li>
             <li>The terrain: elevation from AWS Terrain Tiles, border from Natural Earth.</li>
           </ul>
@@ -48,8 +49,15 @@ export function About() {
         </div>
       </div>
       <p className="credit">
-        Built by <a href="https://nahomcyberai.tech/">Nahom Birhan</a>. Not affiliated with ESX or any listed company.{' '}
-        <a href="https://github.com/NahomMA/Ethi-Trade">Source code</a>
+        <span>
+          Built by <External href="https://nahomcyberai.tech/">Nahom Birhan</External>. Not affiliated with ESX or any
+          listed company.
+        </span>
+        <span className="credit-links">
+          <External href="https://github.com/NahomMA/Ethi-Trade">Source code</External>
+          <External href="https://github.com/NahomMA">GitHub</External>
+          <External href="https://www.linkedin.com/in/nahombirhan">LinkedIn</External>
+        </span>
       </p>
     </section>
   );

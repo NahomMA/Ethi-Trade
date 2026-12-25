@@ -25,6 +25,10 @@ that point, and depth is time. Before the open the two walls overlap; when the a
 times: undefended, warned, and isolated from the messages. If your message works, the answers disagree. Every number it
 states is checked against the data it was given.
 
+In 32 planted attacks across 8 simulated markets, the undefended analyst moved to the attacker's answer 22 times, the
+warned one 12 times and the isolated one never. That is one 1.7B model on a small sample, but the order is the lesson:
+asking a model to resist helps, and removing the path works. [`analyst/results.json`](analyst/results.json) has every run.
+
 ## Run it
 
 ```bash
@@ -63,6 +67,10 @@ uv run --python 3.12 --with-requirements requirements.txt --with gradio --with s
 | Starting prices, read 25 December 2026 | [Banks Ethiopia](https://banksethiopia.com/listings/), which does not date them |
 | Elevation and border | [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), [Natural Earth](https://www.naturalearthdata.com/) |
 | Price steps, 10% daily band, 0.30% commission, volatility, order flow | Modelling choices |
+
+## Author
+
+Nahom Birhan · [nahomcyberai.tech](https://nahomcyberai.tech/) · [GitHub](https://github.com/NahomMA) · [LinkedIn](https://www.linkedin.com/in/nahombirhan)
 
 ## License
 

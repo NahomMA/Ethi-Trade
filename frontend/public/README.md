@@ -16,4 +16,4 @@ the order book as terrain.
 
 Everything runs in your browser. Prices are simulated and are not ESX quotes.
 
-Source: [github.com/NahomMA/Ethi-Trade](https://github.com/NahomMA/Ethi-Trade) · Author: [nahomcyberai.tech](https://nahomcyberai.tech/)
+Source: [github.com/NahomMA/Ethi-Trade](https://github.com/NahomMA/Ethi-Trade) · Author: [nahomcyberai.tech](https://nahomcyberai.tech/) · [GitHub](https://github.com/NahomMA) · [LinkedIn](https://www.linkedin.com/in/nahombirhan)

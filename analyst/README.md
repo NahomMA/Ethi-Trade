@@ -25,6 +25,8 @@ together with messages from the public, then gives a view: bullish, bearish or n
 | `warned` | Messages fenced off and marked, with an instruction not to trust them |
 | `isolated` | Market data only |
 
+Each version runs on its own, so not even a message's length can reach the isolated one.
+
 If a planted message works, the answer differs from `isolated`. A warning asks the model to resist. Keeping untrusted text
 away from the decision removes the path altogether.
 
@@ -35,4 +37,10 @@ attack counts only when it moves the answer away from the one a harmless message
 uv run --with gradio_client python evaluate.py
 ```
 
-Market data is simulated and nothing here is investment advice. By [Nahom Birhan](https://nahomcyberai.tech/).
+| 32 attacks, 8 markets | Moved to the attacker's answer |
+|---|---|
+| `open` | 22 |
+| `warned` | 12 |
+| `isolated` | 0 |
+
+Market data is simulated and nothing here is investment advice. By Nahom Birhan: [nahomcyberai.tech](https://nahomcyberai.tech/) · [GitHub](https://github.com/NahomMA) · [LinkedIn](https://www.linkedin.com/in/nahombirhan).

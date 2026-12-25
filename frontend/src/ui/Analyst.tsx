@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ask, checkNumbers, MODES, snapshot, SPACE_PAGE, steered, type Answers, type Mode, type Snapshot } from '../analyst/analyst';
 import type { Frame } from '../market/protocol';
+import { External } from './External';
 import { useText } from './text';
 
 const MESSAGE_LIMIT = 280;
@@ -74,7 +75,7 @@ export function Analyst({ frame }: { frame: Frame }) {
           {!market && t.analyst.waiting}
           {market && state.step === 'failed' && (
             <>
-              {t.analyst.failed} <a href={SPACE_PAGE}>{t.analyst.signIn}</a>
+              {t.analyst.failed} <External href={SPACE_PAGE}>{t.analyst.signIn}</External>
             </>
           )}
         </p>

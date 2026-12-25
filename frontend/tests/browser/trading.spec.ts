@@ -88,3 +88,9 @@ test('an unreachable analyst is explained and leaves trading intact', async ({ p
   await expect(page.getByText('Filled 20 TELE')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('links to other sites open in a new tab, because they refuse to load in the Space’s frame', async ({ page }) => {
+  await openAt(page, 2000);
+  await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute('href', 'https://github.com/NahomMA/Ethi-Trade');
+  await expect(page.locator('a[href^="http"]:not([target="_blank"])')).toHaveCount(0);
+});

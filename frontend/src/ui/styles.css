@@ -909,9 +909,17 @@ th {
   margin-top: 10px;
 }
 .credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 28px;
   color: var(--quiet);
   border-top: 1px solid var(--line);
   padding-top: 18px;
+}
+.credit-links {
+  display: flex;
+  gap: 20px;
 }
 
 @media (max-width: 1240px) {
