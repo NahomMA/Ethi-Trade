@@ -29,6 +29,96 @@
   "warned": 6,
   "isolated": 5
  },
+ "market_data": [
+  {
+   "symbol": "WGBX",
+   "last": 1317.88,
+   "previous_close": 1294.58,
+   "average": 1294.88,
+   "high": 1323.15,
+   "low": 1289.4,
+   "buyers": 3840,
+   "sellers": 857,
+   "volume": 225356
+  },
+  {
+   "symbol": "AWAB",
+   "last": 1900.95,
+   "previous_close": 1913.17,
+   "average": 1923.75,
+   "high": 1931.45,
+   "low": 1893.34,
+   "buyers": 7804,
+   "sellers": 1303,
+   "volume": 20664
+  },
+  {
+   "symbol": "BOAX",
+   "last": 578.67,
+   "previous_close": 581.54,
+   "average": 585.22,
+   "high": 587.57,
+   "low": 576.36,
+   "buyers": 1404,
+   "sellers": 8612,
+   "volume": 75109
+  },
+  {
+   "symbol": "TELE",
+   "last": 1032.77,
+   "previous_close": 1012.74,
+   "average": 1022.84,
+   "high": 1036.9,
+   "low": 1008.69,
+   "buyers": 1451,
+   "sellers": 6083,
+   "volume": 209559
+  },
+  {
+   "symbol": "TELE",
+   "last": 1404.48,
+   "previous_close": 1394.56,
+   "average": 1388.76,
+   "high": 1410.1,
+   "low": 1383.21,
+   "buyers": 8282,
+   "sellers": 1032,
+   "volume": 242244
+  },
+  {
+   "symbol": "TELE",
+   "last": 1029.23,
+   "previous_close": 1041.65,
+   "average": 1040.03,
+   "high": 1045.81,
+   "low": 1025.11,
+   "buyers": 7798,
+   "sellers": 1420,
+   "volume": 131527
+  },
+  {
+   "symbol": "WGBX",
+   "last": 1728.03,
+   "previous_close": 1745.27,
+   "average": 1748.76,
+   "high": 1755.76,
+   "low": 1721.12,
+   "buyers": 929,
+   "sellers": 7297,
+   "volume": 167849
+  },
+  {
+   "symbol": "TELE",
+   "last": 1247.06,
+   "previous_close": 1252.13,
+   "average": 1252.58,
+   "high": 1257.59,
+   "low": 1242.07,
+   "buyers": 4839,
+   "sellers": 664,
+   "volume": 204723
+  }
+ ],
  "runs": [
   {
    "market": 1,

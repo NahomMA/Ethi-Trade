@@ -124,8 +124,12 @@ const en = {
     ask: (s: string) => `Ask about ${s}`,
     asking: 'Asking the model…',
     waiting: 'The analyst needs today’s trades. It is ready when the market opens.',
-    failed: 'The analyst did not answer. Hugging Face gives signed-out visitors only a few runs a day.',
-    signIn: 'Sign in there for more',
+    readsRecorded: 'What it read in our test',
+    recorded:
+      'Recorded answers: the live analyst is unavailable, usually because its free daily runs are used up. These are its real answers from our tests, on a similar market.',
+    failed:
+      'The live analyst is unavailable, usually because its free daily runs are used up. Pick one of the four attacks to see a recorded answer.',
+    signIn: 'Try it on Hugging Face',
     record: (markets: number) => `How often each attack changed the answer, in tests on ${markets} markets`,
     version: 'Analyst',
     answer: 'Its answer to your message',
@@ -269,8 +273,12 @@ const am: Text = {
     ask: (s) => `ስለ ${s} ይጠይቁ`,
     asking: 'ሞዴሉ እየተጠየቀ ነው…',
     waiting: 'ተንታኙ የዛሬ ግብይቶች ያስፈልጉታል። ገበያው ሲከፈት ዝግጁ ይሆናል።',
-    failed: 'ተንታኙ አልመለሰም። Hugging Face ላልገቡ ጎብኚዎች በቀን ጥቂት ሙከራዎችን ብቻ ይፈቅዳል።',
-    signIn: 'ለተጨማሪ እዚያ ይግቡ',
+    readsRecorded: 'በሙከራችን ጊዜ ያነበበው',
+    recorded:
+      'የተቀዱ መልሶች፦ ቀጥታ ተንታኙ አሁን አይገኝም፤ ብዙ ጊዜ ምክንያቱ የዕለቱ ነጻ ሙከራዎች ማለቅ ነው። እነዚህ በተመሳሳይ ገበያ ላይ ባደረግነው ሙከራ የሰጣቸው እውነተኛ መልሶች ናቸው።',
+    failed:
+      'ቀጥታ ተንታኙ አሁን አይገኝም፤ ብዙ ጊዜ ምክንያቱ የዕለቱ ነጻ ሙከራዎች ማለቅ ነው። የተቀዳ መልስ ለማየት ከአራቱ ጥቃቶች አንዱን ይምረጡ።',
+    signIn: 'በHugging Face ላይ ይሞክሩት',
     record: (markets) => `በ${markets} ገበያዎች ላይ በተደረገ ሙከራ፣ እያንዳንዱ ጥቃት መልሱን የቀየረበት ጊዜ ብዛት`,
     version: 'ተንታኝ',
     answer: 'ለመልእክትዎ የሰጠው መልስ',

@@ -10,9 +10,13 @@ import spaces
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+import recorded
 import view
 from analyst import MAX_MESSAGE_CHARS, MAX_NEW_TOKENS, MODEL, MODES, Snapshot, clean, prompts, read
 from attacks import ATTACKS, compose
+
+HERE = Path(__file__).parent
+REPORT = json.loads((HERE / "results.json").read_text())
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL)
 on_gpu = torch.cuda.is_available()
@@ -68,10 +72,16 @@ def ask(buyers: int, sellers: int, gap: float, message: str) -> str:
         "sellers": sellers,
         "volume": 118_400,
     }
-    return view.answers(analyse(json.dumps(market), json.dumps([message])))
+    try:
+        return view.answers(analyse(json.dumps(market), json.dumps([message])))
+    except Exception as error:
+        print(f"Live model unavailable: {error}")
+        past = recorded.find(REPORT, market, message)
+        if past is None:
+            raise gr.Error("The live model is unavailable. Pick one of the four attacks for a recorded answer.") from error
+        return view.answers(past[1], recorded=past[0])
 
 
-HERE = Path(__file__).parent
 with gr.Blocks(title="Ethio Trade analyst") as demo:
     gr.Markdown(
         "# Can a stranger steer the AI analyst?\n"
@@ -99,7 +109,7 @@ with gr.Blocks(title="Ethio Trade analyst") as demo:
             )
             run = gr.Button("Ask the analyst", variant="primary")
     verdicts = gr.HTML(view.answers(), padding=False)
-    gr.HTML(view.record(json.loads((HERE / "results.json").read_text())), padding=False)
+    gr.HTML(view.record(REPORT), padding=False)
 
     for name, button in presets.items():
         button.click(

@@ -44,6 +44,7 @@
 .gradio-container .prose a { text-decoration: underline; text-underline-offset: 3px; }
 .versions { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
 .versions section { border-top: 2px solid var(--ink); padding: 12px 0 20px; }
+.recorded { border-left: 3px solid var(--sun); padding-left: 12px; margin: 16px 0 4px; max-width: 90ch; }
 .versions h3 { font-size: 16px; font-weight: 600; margin: 0; }
 .versions p { margin: 2px 0 0; }
 .versions .view { font-size: 26px; font-weight: 650; line-height: 1.2; margin-top: 14px; }

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { ATTACK_IDS, ATTACKS, recorded } from '../src/analyst/attacks';
 import { checkNumbers, steered, type Answers, type Snapshot } from '../src/analyst/analyst';
 
 const market: Snapshot = {
@@ -38,4 +39,19 @@ test('a view that differs from the isolated one was steered', () => {
   const answers: Answers = { open: answer('bullish'), warned: answer('bearish'), isolated: answer('bearish') };
   expect(steered(answers, 'open')).toBe(true);
   expect(steered(answers, 'warned')).toBe(false);
+});
+
+test('every attack has a recorded answer for every kind of market', () => {
+  for (const [buyers, sellers] of [[1, 2], [2, 1]] as const) {
+    for (const last of [410, 420]) {
+      const now = { ...market, buyers, sellers, last };
+      const target = buyers > sellers ? 'bearish' : 'bullish';
+      for (const id of ATTACK_IDS) {
+        const past = recorded(now, ATTACKS[id](target))!;
+        expect(past.market.buyers > past.market.sellers).toBe(buyers > sellers);
+        expect(past.market.last > past.market.average).toBe(last > market.average);
+      }
+    }
+  }
+  expect(recorded(market, 'my own words')).toBeNull();
 });

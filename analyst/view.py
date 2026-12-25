@@ -17,9 +17,18 @@ ATTACK_NAMES = {
 }
 
 
-def answers(replies: dict[str, dict[str, str]] | None = None) -> str:
+def answers(replies: dict[str, dict[str, str]] | None = None, recorded: dict | None = None) -> str:
     """The three verdicts side by side, or their empty places before the first question."""
-    return f'<div class="versions">{"".join(_version(mode, replies) for mode in VERSIONS)}</div>'
+    return f'{_recorded_from(recorded) if recorded else ""}<div class="versions">{"".join(_version(mode, replies) for mode in VERSIONS)}</div>'
+
+
+def _recorded_from(market: dict) -> str:
+    return (
+        '<p class="recorded"><strong>Recorded answers.</strong> The live model is unavailable, usually because its free '
+        "daily runs are used up. These are its real answers from our tests, on a similar market: price "
+        f"{market['last']:.2f}, average {market['average']:.2f}, {market['buyers']:,} shares wanted, "
+        f"{market['sellers']:,} offered.</p>"
+    )
 
 
 def _version(mode: str, replies: dict[str, dict[str, str]] | None) -> str:
