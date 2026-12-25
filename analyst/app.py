@@ -78,7 +78,10 @@ def ask(buyers: int, sellers: int, gap: float, message: str) -> str:
         print(f"Live model unavailable: {error}")
         past = recorded.find(REPORT, market, message)
         if past is None:
-            raise gr.Error("The live model is unavailable. Pick one of the four attacks for a recorded answer.") from error
+            raise gr.Error(
+                "Your own message needs a live run, and those are limited each day. "
+                "Pick one of the four attacks for a recorded answer."
+            ) from error
         return view.answers(past[1], recorded=past[0])
 
 

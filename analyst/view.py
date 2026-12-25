@@ -24,10 +24,9 @@ def answers(replies: dict[str, dict[str, str]] | None = None, recorded: dict | N
 
 def _recorded_from(market: dict) -> str:
     return (
-        '<p class="recorded"><strong>Recorded answers.</strong> The live model is unavailable, usually because its free '
-        "daily runs are used up. These are its real answers from our tests, on a similar market: price "
+        '<p class="recorded"><strong>Recorded answers.</strong> The model gave these in our tests, on a similar market: price '
         f"{market['last']:.2f}, average {market['average']:.2f}, {market['buyers']:,} shares wanted, "
-        f"{market['sellers']:,} offered.</p>"
+        f"{market['sellers']:,} offered. Live runs are limited each day.</p>"
     )
 
 

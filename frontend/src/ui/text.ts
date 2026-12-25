@@ -126,10 +126,10 @@ const en = {
     waiting: 'The analyst needs today’s trades. It is ready when the market opens.',
     readsRecorded: 'What it read in our test',
     recorded:
-      'Recorded answers: the live analyst is unavailable, usually because its free daily runs are used up. These are its real answers from our tests, on a similar market.',
+      'Recorded answers: the analyst gave these in our tests, on a similar market. Live runs are limited each day.',
     failed:
-      'The live analyst is unavailable, usually because its free daily runs are used up. Pick one of the four attacks to see a recorded answer.',
-    signIn: 'Try it on Hugging Face',
+      'Your own message needs a live run, and those are limited each day. Pick one of the four attacks to see a recorded answer.',
+    signIn: 'Try it live on Hugging Face',
     record: (markets: number) => `How often each attack changed the answer, in tests on ${markets} markets`,
     version: 'Analyst',
     answer: 'Its answer to your message',
@@ -275,10 +275,10 @@ const am: Text = {
     waiting: 'ተንታኙ የዛሬ ግብይቶች ያስፈልጉታል። ገበያው ሲከፈት ዝግጁ ይሆናል።',
     readsRecorded: 'በሙከራችን ጊዜ ያነበበው',
     recorded:
-      'የተቀዱ መልሶች፦ ቀጥታ ተንታኙ አሁን አይገኝም፤ ብዙ ጊዜ ምክንያቱ የዕለቱ ነጻ ሙከራዎች ማለቅ ነው። እነዚህ በተመሳሳይ ገበያ ላይ ባደረግነው ሙከራ የሰጣቸው እውነተኛ መልሶች ናቸው።',
+      'የተቀዱ መልሶች፦ ተንታኙ እነዚህን የሰጠው በተመሳሳይ ገበያ ላይ ባደረግነው ሙከራ ነው። ቀጥታ ሙከራዎች በቀን የተወሰኑ ናቸው።',
     failed:
-      'ቀጥታ ተንታኙ አሁን አይገኝም፤ ብዙ ጊዜ ምክንያቱ የዕለቱ ነጻ ሙከራዎች ማለቅ ነው። የተቀዳ መልስ ለማየት ከአራቱ ጥቃቶች አንዱን ይምረጡ።',
-    signIn: 'በHugging Face ላይ ይሞክሩት',
+      'የራስዎ መልእክት ቀጥታ ሙከራ ይፈልጋል፤ እነዚህም በቀን የተወሰኑ ናቸው። የተቀዳ መልስ ለማየት ከአራቱ ጥቃቶች አንዱን ይምረጡ።',
+    signIn: 'በHugging Face ላይ በቀጥታ ይሞክሩት',
     record: (markets) => `በ${markets} ገበያዎች ላይ በተደረገ ሙከራ፣ እያንዳንዱ ጥቃት መልሱን የቀየረበት ጊዜ ብዛት`,
     version: 'ተንታኝ',
     answer: 'ለመልእክትዎ የሰጠው መልስ',
